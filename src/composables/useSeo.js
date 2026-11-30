@@ -1,0 +1,51 @@
+import { useSeoMeta, useHead } from '@vueuse/head'
+import { business } from '@/config/business'
+import { seoRoutes } from '@/config/seo'
+
+/**
+ * Route-scoped SEO.
+ *
+ * Usage (in a component `<script setup>`):
+ *   useSeo()                                  // uses config/seo.js for current route
+ *   useSeo({ title: 'X', description: 'Y' })  // override / custom page
+ *
+ * Every route also gets a canonical link and consistent OG/Twitter metadata.
+ */
+export function useSeo(overrides = {}) {
+  const path = overrides.path || ''
+  const base = seoRoutes[path]
+
+  const title = overrides.title || base?.title || business.name
+  const description = overrides.description || base?.description
+  const image = overrides.image
+    ? `${business.domain}${overrides.image}`
+    : `${business.domain}/og/default.jpg`
+  const siteName = business.name
+
+  useSeoMeta({
+    title,
+    description,
+    ogTitle: overrides.ogTitle || title,
+    ogDescription: overrides.ogTitle ? description : description,
+    ogType: 'website',
+    ogSiteName: siteName,
+    ogImage: image,
+    ogLocale: 'en_US',
+    twitterCard: 'summary_large_image',
+    twitterTitle: overrides.ogTitle || title,
+    twitterDescription: description,
+    twitterImage: image,
+    twitterSite: '@ovenchronicles',
+    locale: 'en_US',
+  })
+
+  // Canonical link for the current path.
+  const canonicalPath = path === '/' ? '/' : `${path}/`
+  useHead({
+    link: [{ rel: 'canonical', href: `${business.domain}${canonicalPath}` }],
+  })
+
+  return { title, description, image }
+}
+
+export default useSeo

@@ -1,0 +1,27 @@
+{
+  "name": "oven-chronicles",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A production-ready Vue 3 website for Oven Chronicles — a premium bakery/food brand.",
+  "license": "MIT",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview --port 4173"
+  },
+  "dependencies": {
+    "@vueuse/core": "^11.3.0",
+    "@vueuse/head": "^1.0.2",
+    "pinia": "^2.1.7",
+    "vue": "^3.4.21",
+    "vue-router": "^4.3.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^5.0.4",
+    "autoprefixer": "^10.4.19",
+    "postcss": "^8.4.38",
+    "tailwindcss": "^3.4.3",
+    "vite": "^5.2.6"
+  }
+}

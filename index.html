@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!--
+      Progressive enhancement fallback SEO.
+      The application updates <head> via @vueuse/head on navigation.
+      These static tags are what crawlers see before JS runs.
+    -->
+    <title>Oven Chronicles — Artisan Bakery & Fine Baked Goods</title>
+    <meta
+      name="description"
+      content="Oven Chronicles bakes small-batch, fresh artisan breads and pastries. Learn about our process, explore the menu, and order for pickup or delivery."
+    />
+    <link rel="canonical" href="https://www.ovenchronicles.example/" />
+
+    <meta property="og:site_name" content="Oven Chronicles" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Oven Chronicles — Artisan Bakery & Fine Baked Goods" />
+    <meta
+      property="og:description"
+      content="Small-batch, fresh artisan breads and pastries baked daily. Explore the menu and order for pickup or delivery."
+    />
+    <meta property="og:locale" content="en_US" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+
+    <!-- Preconnect to fonts for faster, lower-CLS loading -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&display=swap"
+      rel="stylesheet"
+    />
+
+    <!--
+      Analytics / Google Ads tracking placeholders.
+      Never commit real IDs. Set production IDs in src/config/analytics.js.
+    -->
+    <!--
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-XXXXXXXXXX');
+    </script>
+    -->
+
+    <meta name="theme-color" content="#a14f28" />
+  </head>
+  <body class="antialiased">
+    <div id="app"></div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

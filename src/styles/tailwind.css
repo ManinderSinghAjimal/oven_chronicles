@@ -1,0 +1,63 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-brand-50 text-espresso-800 antialiased;
+    font-family: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  }
+
+  /* Respect reduced-motion preferences globally. */
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+@layer components {
+  .prose-bakery {
+    @apply leading-relaxed text-espresso-800/80;
+  }
+
+  .prose-bakery > h2 {
+    @apply text-2xl font-semibold text-espresso-900 mt-10 mb-4;
+  }
+
+  .prose-bakery > h3 {
+    @apply text-xl font-semibold text-espresso-900 mt-8 mb-3;
+  }
+
+  .prose-bakery > p {
+    @apply mb-4;
+  }
+
+  .prose-bakery > ul {
+    @apply mb-4 list-none pl-0;
+  }
+
+  .prose-bakery > ul > li {
+    @apply relative pl-6 mb-2;
+  }
+
+  .prose-bakery > ul > li::before {
+    content: '•';
+    @apply text-brand-600 absolute -left-2;
+  }
+}
+
+/* Visible, accessible focus ring on all interactive elements. */
+:focus-visible {
+  /* theme('colors.brand-400') is unreliable in Tailwind v3 (the theme() CSS
+     function does not resolve extended/palette colors in this setup), so use
+     the literal value of the brand-400 theme color (#dca05b). */
+  outline: 3px solid #dca05b;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
