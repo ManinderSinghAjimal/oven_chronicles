@@ -23,47 +23,60 @@ export const business = {
     ink: '#170e09',
     paper: '#fbf7ec',
   },
-  domain: 'https://www.ovenchronicles.example', // <- replace with real domain
+  domain: 'https://sites.google.com/view/theovenchronicles',
+  chef: {
+    name: 'Rahul Batra',
+    role: 'Chef & Founder',
+    // PLACEHOLDER: The official site's Chef page is still an unfilled template.
+    // Replace with the chef's real bio once the client provides one — do not invent
+    // training history or credentials.
+    bio: 'Rahul Batra is the chef and founder behind The Oven Chronicles — the hands ' +
+      'and heart behind every bake.',
+  },
   contact: {
-    // PLACEHOLDER: Replace with the real storefront address.
-    addressLine1: '124 Grain Lane',
-    addressLine2: 'Suite 2',
-    city: 'Springfield',
-    postalCode: '62704',
-    country: 'United States',
-    area: 'Greater Springfield',
-    // PLACEHOLDER: Replace with a verified business phone number.
-    phone: '(217) 555-0180',
-    phoneE164: '+12175550180', // used for tel: links and structured data
-    email: 'hello@ovenchronicles.example', // <- replace with real email
-    // PLACEHOLDER: Replace with the real Google Maps / Places URL.
-    mapsUrl: 'https://maps.google.com/?q=124+Grain+Lane,+Springfield,+IL+62704',
+    // Source: theovenchronicles Google Sites page (Contact Us).
+    addressLine1: 'Raheja Vedanta',
+    addressLine2: 'Sector 108',
+    city: 'Gurugram',
+    postalCode: '122102',
+    state: 'Haryana',
+    country: 'India',
+    area: 'Sector 108, Gurugram',
+    phone: '+91 96549 48278',
+    phoneE164: '+919654948278', // used for tel: links and structured data
+    // WhatsApp order line (used by the contact form wa.me link).
+    whatsapp: '918360532763',
+    whatsappDisplay: '+91 83605 32763',
+    email: 'theovenchronicles@gmail.com',
+    mapsUrl: 'https://maps.google.com/?q=Raheja+Vedanta,+Sector+108,+Gurugram,+Haryana',
   },
   hours: [
-    { day: 'Monday', hours: '7:00 AM – 6:00 PM' },
-    { day: 'Tuesday', hours: '7:00 AM – 6:00 PM' },
-    { day: 'Wednesday', hours: '7:00 AM – 6:00 PM' },
-    { day: 'Thursday', hours: '7:00 AM – 6:00 PM' },
-    { day: 'Friday', hours: '7:00 AM – 7:00 PM' },
-    { day: 'Saturday', hours: '8:00 AM – 7:00 PM' },
-    { day: 'Sunday', hours: '8:00 AM – 3:00 PM' },
+    // Open daily 9:30 AM – 10:30 PM per the official site.
+    { day: 'Monday', hours: '9:30 AM – 10:30 PM' },
+    { day: 'Tuesday', hours: '9:30 AM – 10:30 PM' },
+    { day: 'Wednesday', hours: '9:30 AM – 10:30 PM' },
+    { day: 'Thursday', hours: '9:30 AM – 10:30 PM' },
+    { day: 'Friday', hours: '9:30 AM – 10:30 PM' },
+    { day: 'Saturday', hours: '9:30 AM – 10:30 PM' },
+    { day: 'Sunday', hours: '9:30 AM – 10:30 PM' },
   ],
   social: {
     // PLACEHOLDER: Replace with real social profiles or remove unused ones.
-    instagram: 'https://www.instagram.com/ovenchronicles',
-    facebook: 'https://www.facebook.com/ovenchronicles',
+    instagram: null,
+    facebook: null,
     pinterest: null,
   },
-  // Where delivery is served. Keep factual — replace with the real service area.
-  serviceArea: 'Greater Springfield and surrounding towns within 15 miles',
+  serviceArea: 'Sector 108, Gurugram and nearby areas',
   delivery: {
     enabled: true,
     // PLACEHOLDER: Replace with real delivery fees / thresholds or remove.
-    minimumOrder: 30,
-    deliveryFee: 5,
+    // Values in INR pending client confirmation.
+    minimumOrder: 500,
+    deliveryFee: 50,
+    currency: 'INR',
     // PLACEHOLDER: Replace with the real cut-off time and delivery window.
-    orderCutoff: '48 hours in advance',
-    deliveryWindow: '2 business days from order',
+    orderCutoff: 'a day in advance',
+    deliveryWindow: 'the next day',
   },
 }
 

@@ -54,7 +54,7 @@ const productData = [
     imageLabel: 'Olive and sun-dried tomato focaccia on a slate board',
     inStock: true,
     // PLACEHOLDER: illustrative price — replace with verified pricing.
-    price: { at: true, amount: 8, currency: 'USD', per: 'piece' },
+    price: { at: true, amount: 8, currency: 'INR', per: 'piece' },
   },
   {
     id: 'grilled-chicken-ciabatta',
@@ -68,7 +68,7 @@ const productData = [
     image: '/images/chicken-ciabatta.webp',
     imageLabel: 'Grilled chicken ciabatta sandwich on a wooden board',
     inStock: true,
-    price: { at: true, amount: 9, currency: 'USD', per: 'each' },
+    price: { at: true, amount: 9, currency: 'INR', per: 'each' },
   },
   {
     id: 'garden-toast-triangles',
@@ -82,7 +82,7 @@ const productData = [
     image: '/images/veggie-toast.webp',
     imageLabel: 'Vegetable toast triangles on a slate tray',
     inStock: true,
-    price: { at: true, amount: 6, currency: 'USD', per: 'plate' },
+    price: { at: true, amount: 6, currency: 'INR', per: 'plate' },
   },
   {
     id: 'pizza-bite-cups',
@@ -96,7 +96,7 @@ const productData = [
     image: '/images/pizza-cups.webp',
     imageLabel: 'Pizza bite cups topped with olives and peppers',
     inStock: true,
-    price: { at: true, amount: 5, currency: 'USD', per: 'box of 4' },
+    price: { at: true, amount: 5, currency: 'INR', per: 'box of 4' },
   },
   {
     id: 'mushroom-tartlets',
@@ -110,7 +110,7 @@ const productData = [
     image: '/images/mushroom-tartlets.webp',
     imageLabel: 'Mushroom tartlets arranged on a black slate plate',
     inStock: true,
-    price: { at: true, amount: 7, currency: 'USD', per: 'box of 6' },
+    price: { at: true, amount: 7, currency: 'INR', per: 'box of 6' },
   },
   // --- Buns & Pastries ---
   {
@@ -125,7 +125,7 @@ const productData = [
     image: '/images/strawberry-buns.webp',
     imageLabel: 'Strawberry cream buns dusted with powdered sugar',
     inStock: true,
-    price: { at: true, amount: 6, currency: 'USD', per: 'pair' },
+    price: { at: true, amount: 6, currency: 'INR', per: 'pair' },
   },
   {
     id: 'choco-knot-buns',
@@ -139,7 +139,7 @@ const productData = [
     image: '/images/choco-knot-buns.webp',
     imageLabel: 'Chocolate knot buns with almonds in a box',
     inStock: true,
-    price: { at: true, amount: 8, currency: 'USD', per: 'box of 4' },
+    price: { at: true, amount: 8, currency: 'INR', per: 'box of 4' },
   },
   {
     id: 'chocolate-macarons',
@@ -153,7 +153,7 @@ const productData = [
     image: '/images/macarons.webp',
     imageLabel: 'Blue macarons with chocolate filling on a plate',
     inStock: true,
-    price: { at: true, amount: 9, currency: 'USD', per: 'box of 4' },
+    price: { at: true, amount: 9, currency: 'INR', per: 'box of 4' },
   },
   // --- Cakes & Slices ---
   {
@@ -168,7 +168,7 @@ const productData = [
     image: '/images/tiramisu.webp',
     imageLabel: 'Tiramisu slice in a glass on wooden beads',
     inStock: true,
-    price: { at: true, amount: 8, currency: 'USD', per: 'slice' },
+    price: { at: true, amount: 8, currency: 'INR', per: 'slice' },
   },
   {
     id: 'fruit-cream-cake',
@@ -182,7 +182,7 @@ const productData = [
     image: '/images/fruit-cream-cake.webp',
     imageLabel: 'Fruit cream cake slices with pomegranate and mint',
     inStock: true,
-    price: { at: true, amount: 7, currency: 'USD', per: 'slice' },
+    price: { at: true, amount: 7, currency: 'INR', per: 'slice' },
   },
   {
     id: 'choco-berry-slice',
@@ -196,7 +196,7 @@ const productData = [
     image: '/images/choco-berry-cake.webp',
     imageLabel: 'Chocolate cake slices with strawberries and chocolate swirls',
     inStock: true,
-    price: { at: true, amount: 8, currency: 'USD', per: 'slice' },
+    price: { at: true, amount: 8, currency: 'INR', per: 'slice' },
   },
   {
     id: 'choco-nut-cheesecake',
@@ -210,7 +210,7 @@ const productData = [
     image: '/images/choco-cheesecake.webp',
     imageLabel: 'Chocolate cheesecake slice with nuts on a wooden board',
     inStock: true,
-    price: { at: true, amount: 8, currency: 'USD', per: 'slice' },
+    price: { at: true, amount: 8, currency: 'INR', per: 'slice' },
   },
   {
     id: 'biscuit-cheesecake',
@@ -224,7 +224,7 @@ const productData = [
     image: '/images/biscuit-cheesecake.webp',
     imageLabel: 'Cheesecake slice topped with a decorative biscuit',
     inStock: true,
-    price: { at: true, amount: 8, currency: 'USD', per: 'slice' },
+    price: { at: true, amount: 8, currency: 'INR', per: 'slice' },
   },
   {
     id: 'mango-cream-cake',
@@ -238,7 +238,7 @@ const productData = [
     image: '/images/mango-cream-cake.webp',
     imageLabel: 'Mango cream cake slices with mint and crisp garnish',
     inStock: true,
-    price: { at: true, amount: 7, currency: 'USD', per: 'slice' },
+    price: { at: true, amount: 7, currency: 'INR', per: 'slice' },
   },
   {
     id: 'hazelnut-brownie',
@@ -252,7 +252,7 @@ const productData = [
     image: '/images/brownie-story.webp',
     imageLabel: 'Chocolate brownie with hazelnuts on a plate',
     inStock: true,
-    price: { at: true, amount: 5, currency: 'USD', per: 'piece' },
+    price: { at: true, amount: 5, currency: 'INR', per: 'piece' },
   },
   // --- Gifts & Boxes ---
   {
@@ -267,7 +267,7 @@ const productData = [
     image: '/images/cookie-jar.webp',
     imageLabel: 'Glass jar of oats and cranberry cookies with a branded label',
     inStock: true,
-    price: { at: true, amount: 18, currency: 'USD', per: 'jar', indicative: true },
+    price: { at: true, amount: 18, currency: 'INR', per: 'jar', indicative: true },
   },
   {
     id: 'boxed-cake-slices',
@@ -281,7 +281,7 @@ const productData = [
     image: '/images/gift-cake-box.webp',
     imageLabel: 'Boxed layered cake slices with gold accents',
     inStock: true,
-    price: { at: true, amount: 10, currency: 'USD', per: 'box', indicative: true },
+    price: { at: true, amount: 10, currency: 'INR', per: 'box', indicative: true },
   },
 ]
 
@@ -297,7 +297,7 @@ export function getProductsForCategory(categoryId) {
 
 export function formatPrice(price) {
   if (!price) return null
-  const symbol = price.currency === 'USD' ? '$' : price.currency
+  const symbol = price.currency === 'INR' ? '₹' : price.currency
   const base = Number(price.amount).toFixed(2)
   return `${symbol}${base} · per ${price.per}`
 }

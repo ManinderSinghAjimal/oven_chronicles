@@ -7,7 +7,8 @@ const year = new Date().getFullYear()
 const addressLines = [
   business.contact.addressLine1,
   business.contact.addressLine2 || '',
-  `${business.contact.city}, ${business.contact.postalCode} ${business.contact.country}`,
+  `${business.contact.city}, ${business.contact.state || ''} ${business.contact.postalCode}`.trim(),
+  business.contact.country,
 ].filter(Boolean)
 </script>
 
@@ -48,9 +49,18 @@ const addressLines = [
             >
               {{ business.contact.email }}
             </a>
+            <a
+              :href="`https://wa.me/${business.contact.whatsapp}`"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="block hover:text-gold-300 transition-colors"
+            >
+              {{ business.contact.whatsappDisplay }} (WhatsApp)
+            </a>
           </address>
 
-          <div class="flex items-center gap-3 mt-5">
+          <!-- Social profiles appear here once the client provides real URLs. -->
+          <div v-if="socialLinks.length" class="flex items-center gap-3 mt-5">
             <a
               v-for="link in socialLinks"
               :key="link.label"

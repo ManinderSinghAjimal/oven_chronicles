@@ -56,12 +56,6 @@ const routes = [
     meta: { label: 'Contact' },
   },
   {
-    path: '/faq',
-    name: 'faq',
-    component: () => import('@/pages/FaqPage.vue'),
-    meta: { label: 'FAQ' },
-  },
-  {
     path: '/shipping-and-delivery',
     name: 'shipping',
     component: () => import('@/pages/ShippingPage.vue'),

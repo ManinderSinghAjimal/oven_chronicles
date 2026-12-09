@@ -1,6 +1,7 @@
 <script setup>
 import { useSeo } from '@/composables/useSeo'
 import { categories, products, formatPrice } from '@/config/products'
+import { business } from '@/config/business'
 import IndicativePriceNote from '@/components/IndicativePriceNote.vue'
 
 useSeo()
@@ -11,7 +12,7 @@ useSeo()
     <h1 class="font-serif text-4xl text-espresso-900">Shop Artisan Baked Goods</h1>
     <p class="mt-4 prose-bakery text-lg">
       Shop Oven Chronicles for artisan breads, pastries, cakes and gift boxes. Available
-      for local pickup and delivery in {{ 'Greater Springfield' }}.
+      for pickup at our store in {{ business.contact.area }}.
     </p>
 
     <div class="mt-6">

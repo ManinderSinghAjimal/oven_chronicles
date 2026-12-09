@@ -34,12 +34,12 @@ useStructuredData(organizationData())
       <p class="prose-bakery">
         Delivery is available on qualifying orders. {{
           business.delivery.minimumOrder
-            ? `A minimum order of ${business.delivery.minimumOrder} applies.`
+            ? `A minimum order of ₹${business.delivery.minimumOrder} applies.`
             : 'Minimum order requirements apply.'
         }}
         {{
           business.delivery.deliveryFee
-            ? `A delivery fee of ${business.delivery.deliveryFee} may apply.`
+            ? `A delivery fee of ₹${business.delivery.deliveryFee} may apply.`
             : 'Delivery fees are confirmed at checkout.'
         }}
       </p>

@@ -9,7 +9,6 @@ export const primaryNav = [
   { label: 'Menu', path: '/menu' },
   { label: 'Shop Products', path: '/products' },
   { label: 'Locations', path: '/locations' },
-  { label: 'FAQ', path: '/faq' },
   { label: 'Journal', path: '/blog' },
   { label: 'Contact', path: '/contact' },
 ]
@@ -22,9 +21,7 @@ export const footerNav = [
   { label: 'Terms', path: '/terms' },
 ]
 
-export const socialLinks = [
-  { label: 'Instagram', path: 'https://www.instagram.com/ovenchronicles' },
-  { label: 'Facebook', path: 'https://www.facebook.com/ovenchronicles' },
-]
+// PLACEHOLDER: no verified social profiles yet — add real URLs when the client provides them.
+export const socialLinks = []
 
 export default primaryNav

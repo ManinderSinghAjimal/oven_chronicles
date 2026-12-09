@@ -30,13 +30,13 @@ export function useSeo(overrides = {}) {
     ogType: 'website',
     ogSiteName: siteName,
     ogImage: image,
-    ogLocale: 'en_US',
+    ogLocale: 'en_IN',
     twitterCard: 'summary_large_image',
     twitterTitle: overrides.ogTitle || title,
     twitterDescription: description,
     twitterImage: image,
-    twitterSite: '@ovenchronicles',
-    locale: 'en_US',
+    // No verified Twitter handle yet — omit rather than fabricate.
+    locale: 'en_IN',
   })
 
   // Canonical link for the current path.

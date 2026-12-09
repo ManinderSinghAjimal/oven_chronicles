@@ -42,7 +42,7 @@ export function organizationData() {
       '@type': 'PostalAddress',
       streetAddress: `${c.addressLine1}, ${c.addressLine2}`,
       addressLocality: c.city,
-      administrativeArea: '', // state is not stored; leave empty unless verified
+      administrativeArea: c.state || '',
       postalCode: c.postalCode,
       addressCountry: c.country,
     },

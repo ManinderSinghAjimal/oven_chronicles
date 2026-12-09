@@ -1,6 +1,7 @@
 <script setup>
 import { useSeo } from '@/composables/useSeo'
 import { useStructuredData, organizationData } from '@/composables/useStructuredData'
+import { business } from '@/config/business'
 
 useSeo()
 useStructuredData(organizationData())
@@ -35,6 +36,19 @@ useStructuredData(organizationData())
         seasonal fruit when it's at its freshest. We don't add unnecessary artificial
         additives; our ingredients are chosen for flavor and texture.
       </p>
+    </section>
+
+    <section class="mt-8">
+      <h2>Meet the chef</h2>
+      <div class="mt-3 rounded-xl border border-brand-200 bg-brand-50/60 p-6">
+        <p class="font-serif text-xl text-espresso-900">{{ business.chef.name }}</p>
+        <p class="text-sm font-semibold uppercase tracking-wider text-gold-700">
+          {{ business.chef.role }}
+        </p>
+        <p class="prose-bakery mt-3">
+          {{ business.chef.bio }}
+        </p>
+      </div>
     </section>
 
     <section class="mt-8">

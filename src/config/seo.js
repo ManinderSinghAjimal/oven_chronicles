@@ -32,25 +32,19 @@ export const seoRoutes = {
   '/products': {
     title: 'Shop Artisan Baked Goods | Oven Chronicles',
     description:
-      'Shop Oven Chronicles for artisan breads, pastries, cakes and gift boxes. Available for local pickup and delivery in Greater Springfield.',
+      'Shop Oven Chronicles for artisan breads, pastries, cakes and gift boxes. Available for pickup in Sector 108, Gurugram.',
     image: '/images/og-image.jpg',
   },
   '/contact': {
     title: 'Contact Oven Chronicles — Address, Hours & Phone',
     description:
-      'Get in touch with Oven Chronicles. Find our Springfield address, opening hours, phone number, email, and directions.',
+      'Get in touch with Oven Chronicles. Find our Gurugram address, opening hours, phone number, email, and directions.',
     image: '/og/contact.jpg',
-  },
-  '/faq': {
-    title: 'Frequently Asked Questions | Oven Chronicles',
-    description:
-      'Answers to common Oven Chronicles questions about ordering, pickup, delivery, service area, and what we bake. Something else? Contact us.',
-    image: '/og/faq.jpg',
   },
   '/shipping-and-delivery': {
     title: 'Shipping & Delivery — Pickup & Local Delivery | Oven Chronicles',
     description:
-      'Oven Chronicles offers local pickup and delivery in Greater Springfield. Learn about order timing, service area, and delivery details.',
+      'Oven Chronicles offers pickup and delivery in Sector 108, Gurugram. Learn about order timing, service area, and delivery details.',
     image: '/og/delivery.jpg',
   },
   '/refund-and-cancellation': {
@@ -93,8 +87,8 @@ export function productSeo(product) {
   return {
     title: `${product.name} — Artisan Baked Goods | Oven Chronicles`,
     description: product.shortDescription
-      ? `${product.shortDescription} Order from Oven Chronicles for pickup or delivery in Greater Springfield.`
-      : `Shop ${product.name} at Oven Chronicles — small-batch artisan baked goods for pickup or delivery in Greater Springfield.`,
+      ? `${product.shortDescription} Order from Oven Chronicles for pickup in Gurugram.`
+      : `Shop ${product.name} at Oven Chronicles — small-batch artisan baked goods for pickup in Gurugram.`,
     image: '/images/og-image.jpg',
   }
 }
