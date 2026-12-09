@@ -18,7 +18,7 @@ useSeo({
     </p>
     <a
       href="/"
-      class="mt-8 inline-flex rounded-md bg-brand-600 px-6 py-3 text-base font-semibold text-white hover:bg-brand-700 transition-colors"
+      class="mt-8 inline-flex rounded-md bg-gold-500 px-6 py-3 text-base font-semibold text-espresso-950 hover:bg-gold-400 transition-colors"
       @click="track.cta('return_home', { location: 'not_found' })"
     >
       Back to Home

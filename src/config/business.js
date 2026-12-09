@@ -14,13 +14,14 @@
 export const business = {
   name: 'Oven Chronicles',
   legalName: 'Oven Chronicles Baking Co.', // used in legal pages / structured data
-  tagline: 'Small-batch, fresh artisan baked goods',
+  tagline: 'Baked with love, served with passion',
   brand: {
-    // Brand colors are mirrored in tailwind.config.js under "brand".
-    primary: '#a14f28',
-    accent: '#c06a34',
-    ink: '#241711',
-    paper: '#fdf8f1',
+    // Brand colors are mirrored in tailwind.config.js under "gold"/"espresso".
+    // Sampled from the logo (gold #C0A25A on near-black).
+    primary: '#c0a25a',
+    accent: '#8b753f',
+    ink: '#170e09',
+    paper: '#fbf7ec',
   },
   domain: 'https://www.ovenchronicles.example', // <- replace with real domain
   contact: {

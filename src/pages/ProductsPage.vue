@@ -25,11 +25,12 @@ useSeo()
         :href="`/products/${product.slug}`"
         class="group flex flex-col rounded-xl border border-brand-200 bg-white overflow-hidden shadow-soft hover:shadow-lg transition-shadow"
       >
-        <div
-          class="aspect-[3/2] bg-gradient-to-br from-brand-200 to-brand-400"
-          role="img"
-          :aria-label="product.imageLabel"
-        ></div>
+        <img
+          :src="product.image"
+          :alt="product.imageLabel"
+          loading="lazy"
+          class="aspect-[3/2] w-full object-cover transition-transform duration-500 group-hover:scale-105"
+        />
         <div class="flex flex-col flex-1 p-5">
           <div class="flex items-start justify-between gap-3">
             <h2 class="font-serif text-lg text-espresso-900 group-hover:text-brand-700">

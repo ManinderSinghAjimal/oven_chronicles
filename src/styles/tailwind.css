@@ -13,15 +13,54 @@
     font-family: 'Inter', ui-sans-serif, system-ui, sans-serif;
   }
 
+  ::selection {
+    @apply bg-gold-300 text-espresso-950;
+  }
+
   /* Respect reduced-motion preferences globally. */
   @media (prefers-reduced-motion: reduce) {
     html {
       scroll-behavior: auto;
     }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
   }
 }
 
 @layer components {
+  /* Subtle paper grain overlay for dark sections. */
+  .grain {
+    position: relative;
+  }
+  .grain::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.35;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='0.06'/%3E%3C/svg%3E");
+  }
+
+  /* Gold rule flourish used under section headings. */
+  .flourish::after {
+    content: '';
+    display: block;
+    width: 64px;
+    height: 2px;
+    margin-top: 1rem;
+    background: linear-gradient(90deg, theme('colors.gold.500'), theme('colors.gold.300'));
+    border-radius: 2px;
+  }
+  .flourish-center::after {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
   .prose-bakery {
     @apply leading-relaxed text-espresso-800/80;
   }
@@ -48,16 +87,14 @@
 
   .prose-bakery > ul > li::before {
     content: '•';
-    @apply text-brand-600 absolute -left-2;
+    @apply text-gold-600 absolute -left-2;
   }
 }
 
 /* Visible, accessible focus ring on all interactive elements. */
 :focus-visible {
-  /* theme('colors.brand-400') is unreliable in Tailwind v3 (the theme() CSS
-     function does not resolve extended/palette colors in this setup), so use
-     the literal value of the brand-400 theme color (#dca05b). */
-  outline: 3px solid #dca05b;
+  /* Literal value of gold-400 (#d0af5b) — theme() is unreliable here. */
+  outline: 3px solid #d0af5b;
   outline-offset: 2px;
   border-radius: 4px;
 }

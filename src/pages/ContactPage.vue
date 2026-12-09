@@ -107,7 +107,7 @@ function onSubmit(e) {
             class="mt-1 w-full rounded-md border-brand-300 border px-3 py-2 text-espresso-900 focus:ring-brand-500 focus:border-brand-500"></textarea>
         </div>
         <button type="submit"
-          class="w-full rounded-md bg-brand-600 px-6 py-3 text-base font-semibold text-white hover:bg-brand-700 transition-colors">
+          class="w-full rounded-md bg-gold-500 px-6 py-3 text-base font-semibold text-espresso-950 hover:bg-gold-400 transition-colors">
           Send message
         </button>
       </form>

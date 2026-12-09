@@ -36,7 +36,7 @@ const addressLines = [
           :href="business.contact.mapsUrl"
           target="_blank"
           rel="noopener noreferrer"
-          class="mt-5 inline-flex items-center justify-center rounded-md bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-brand-700 transition-colors"
+          class="mt-5 inline-flex items-center justify-center rounded-md bg-gold-500 px-5 py-2.5 text-sm font-semibold text-espresso-950 hover:bg-gold-400 transition-colors"
           @click="track.directions()"
         >
           Get directions

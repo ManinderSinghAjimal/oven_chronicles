@@ -13,7 +13,8 @@ const posts = [
     summary:
       'Baking in small batches lets us maintain quality and freshness that a single large line can\'t match.',
     date: '2026-11-12',
-    imageLabel: 'A baker pulling fresh bread from an oven',
+    image: '/images/hero-focaccia.webp',
+    imageLabel: 'Fresh focaccia baked in small batches',
   },
   {
     slug: 'understanding-a-long-ferment',
@@ -21,7 +22,8 @@ const posts = [
     summary:
       'A slow ferment is the simplest way to build flavor and makes the bread easier to enjoy at your own pace.',
     date: '2026-10-28',
-    imageLabel: 'Dough resting in a proofing basket',
+    image: '/images/chicken-ciabatta.webp',
+    imageLabel: 'Slow-fermented ciabatta, toasted and grilled',
   },
   {
     slug: 'seasonal-fruit-tart',
@@ -29,7 +31,8 @@ const posts = [
     summary:
       'When fruit is at its freshest, it needs little more than a buttery shell and a smooth custard.',
     date: '2026-10-05',
-    imageLabel: 'A fruit tart topped with fresh seasonal fruit',
+    image: '/images/fruit-cream-cake.webp',
+    imageLabel: 'A cake crowned with fresh seasonal fruit',
   },
 ]
 </script>
@@ -48,11 +51,12 @@ const posts = [
         :key="post.slug"
         class="rounded-xl border border-brand-200 bg-white p-6 shadow-soft flex flex-col"
       >
-        <div
-          class="aspect-[3/2] rounded-lg bg-gradient-to-br from-brand-200 to-brand-400 mb-5"
-          role="img"
-          :aria-label="post.imageLabel"
-        ></div>
+        <img
+          :src="post.image"
+          :alt="post.imageLabel"
+          loading="lazy"
+          class="aspect-[3/2] w-full rounded-lg object-cover mb-5"
+        />
         <time class="text-xs text-espresso-800/60">{{ post.date }}</time>
         <h2 class="mt-2 font-serif text-xl text-espresso-900">{{ post.title }}</h2>
         <p class="mt-2 text-sm text-espresso-800/70 leading-relaxed flex-1">

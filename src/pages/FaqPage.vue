@@ -73,7 +73,7 @@ const faqs = [
       </p>
       <a
         href="/contact"
-        class="mt-4 inline-flex rounded-md bg-brand-600 px-6 py-2.5 text-sm font-semibold text-white hover:bg-brand-700 transition-colors"
+        class="mt-4 inline-flex rounded-md bg-gold-500 px-6 py-2.5 text-sm font-semibold text-espresso-950 hover:bg-gold-400 transition-colors"
         @click="track.cta('contact_faq', { location: 'faq' })"
       >
         Contact us

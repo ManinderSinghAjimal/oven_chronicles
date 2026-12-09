@@ -8,7 +8,12 @@ useStructuredData(organizationData())
 
 <template>
   <article class="max-w-3xl mx-auto px-4 sm:px-6 py-12">
-    <h1 class="font-serif text-4xl text-espresso-900">About Oven Chronicles</h1>
+    <img
+      src="/images/brownie-story.webp"
+      alt="A fudgy chocolate brownie with hazelnuts, surrounded by marigolds"
+      class="w-full aspect-[16/7] rounded-2xl object-cover shadow-soft"
+    />
+    <h1 class="mt-8 font-serif text-4xl text-espresso-900">About The Oven Chronicles</h1>
     <p class="mt-6 prose-bakery text-lg">
       Oven Chronicles bakes fresh, small-batch bread and pastries. We focus on simple,
       honest ingredients and processes that let the flavor lead.

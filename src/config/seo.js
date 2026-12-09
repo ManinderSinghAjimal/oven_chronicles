@@ -33,7 +33,7 @@ export const seoRoutes = {
     title: 'Shop Artisan Baked Goods | Oven Chronicles',
     description:
       'Shop Oven Chronicles for artisan breads, pastries, cakes and gift boxes. Available for local pickup and delivery in Greater Springfield.',
-    image: '/og/products.jpg',
+    image: '/images/og-image.jpg',
   },
   '/contact': {
     title: 'Contact Oven Chronicles — Address, Hours & Phone',
@@ -95,7 +95,7 @@ export function productSeo(product) {
     description: product.shortDescription
       ? `${product.shortDescription} Order from Oven Chronicles for pickup or delivery in Greater Springfield.`
       : `Shop ${product.name} at Oven Chronicles — small-batch artisan baked goods for pickup or delivery in Greater Springfield.`,
-    image: '/og/products.jpg',
+    image: '/images/og-image.jpg',
   }
 }
 

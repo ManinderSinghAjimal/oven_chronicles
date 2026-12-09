@@ -21,7 +21,7 @@ const jsonld = computed(() => {
     '@type': 'Product',
     name: product.value.name,
     description: product.value.longDescription,
-    image: '/og/products.jpg',
+    image: product.value.image || '/images/og-image.jpg',
     ...(price ? {
       offers: {
         '@type': 'Offer',
@@ -39,11 +39,11 @@ useStructuredData(jsonld.value)
 
 <template>
   <article v-if="product" class="max-w-3xl mx-auto px-4 sm:px-6 py-12">
-    <div
-      class="aspect-[3/2] rounded-2xl bg-gradient-to-br from-brand-200 to-brand-400 mb-8"
-      role="img"
-      :aria-label="product.imageLabel"
-    ></div>
+    <img
+      :src="product.image"
+      :alt="product.imageLabel"
+      class="aspect-[3/2] w-full rounded-2xl object-cover shadow-soft mb-8"
+    />
 
     <h1 class="font-serif text-4xl text-espresso-900">{{ product.name }}</h1>
 
@@ -76,12 +76,12 @@ useStructuredData(jsonld.value)
     <div class="mt-10 flex flex-col sm:flex-row gap-3">
       <a
         href="/contact"
-        class="inline-flex items-center justify-center rounded-md bg-brand-600 px-6 py-3 text-base font-semibold text-white hover:bg-brand-700 transition-colors"
+        class="inline-flex items-center justify-center rounded-md bg-gold-500 px-6 py-3 text-base font-semibold text-espresso-950 hover:bg-gold-400 transition-colors"
       >
         Order for Pickup
       </a>
       <a
-        :href="`/products/${product.slug}`"
+        href="/products"
         class="hidden sm:inline-flex items-center justify-center rounded-md border border-brand-300 px-6 py-3 text-base font-semibold text-brand-700 hover:bg-brand-100 transition-colors"
       >
         Back to shop

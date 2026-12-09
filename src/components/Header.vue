@@ -40,7 +40,7 @@ function onNavClick(path) {
 
 <template>
   <header
-    class="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-brand-200"
+    class="sticky top-0 z-50 bg-espresso-950/90 backdrop-blur-md border-b border-gold-500/20"
   >
     <div
       class="max-w-6xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between"
@@ -48,18 +48,24 @@ function onNavClick(path) {
       <!-- Logo -->
       <a
         href="/"
-        class="flex items-center gap-2 group"
+        class="flex items-center gap-3 group"
         @click="closeMenu"
-        aria-label="Oven Chronicles — Home"
+        aria-label="The Oven Chronicles — Home"
       >
-        <span
-          class="inline-flex h-9 w-9 items-center justify-center rounded-full bg-brand-600 text-white font-serif text-lg leading-none"
-          aria-hidden="true"
-          >O</span
-        >
-        <span class="font-serif text-lg sm:text-xl text-espresso-900 group-hover:text-brand-700 transition-colors"
-          >Oven Chronicles</span
-        >
+        <img
+          src="/images/logo.jpeg"
+          alt=""
+          class="h-10 w-10 rounded-full ring-1 ring-gold-500/40 object-cover"
+        />
+        <span class="leading-tight">
+          <span
+            class="block font-serif text-lg sm:text-xl text-gold-300 group-hover:text-gold-200 transition-colors"
+            >The Oven Chronicles</span
+          >
+          <span class="block text-[10px] uppercase tracking-[0.22em] text-gold-500/70"
+            >Baked with love</span
+          >
+        </span>
       </a>
 
       <!-- Desktop nav -->
@@ -69,18 +75,23 @@ function onNavClick(path) {
           :key="item.path"
           :href="item.path"
           :class="[
-            'px-3 py-2 rounded-md text-sm font-medium transition-colors',
+            'relative px-3 py-2 rounded-md text-sm font-medium transition-colors',
             isActive(item.path)
-              ? 'text-brand-700'
-              : 'text-espresso-800/80 hover:text-brand-700',
+              ? 'text-gold-300'
+              : 'text-brand-50/70 hover:text-gold-300',
           ]"
           @click="onNavClick(item.path)"
         >
           {{ item.label }}
+          <span
+            v-if="isActive(item.path)"
+            class="absolute left-3 right-3 -bottom-px h-px bg-gradient-to-r from-transparent via-gold-400 to-transparent"
+            aria-hidden="true"
+          ></span>
         </a>
         <a
           href="/contact"
-          class="ml-3 inline-flex items-center justify-center rounded-md bg-brand-600 px-4 py-2 text-sm font-semibold text-white shadow-soft hover:bg-brand-700 transition-colors"
+          class="ml-3 inline-flex items-center justify-center rounded-full bg-gold-500 px-5 py-2 text-sm font-semibold text-espresso-950 shadow-glow hover:bg-gold-400 transition-colors"
           @click="onNavClick('/contact')"
         >
           Order for Pickup
@@ -91,7 +102,7 @@ function onNavClick(path) {
       <div class="flex lg:hidden items-center gap-2">
         <a
           href="/contact"
-          class="inline-flex items-center justify-center rounded-md bg-brand-600 px-3 py-2 text-sm font-semibold text-white"
+          class="inline-flex items-center justify-center rounded-full bg-gold-500 px-4 py-2 text-sm font-semibold text-espresso-950"
           @click="closeMenu"
         >
           Order
@@ -101,7 +112,7 @@ function onNavClick(path) {
           :aria-expanded="menuOpen ? 'true' : 'false'"
           aria-controls="mobile-menu"
           aria-label="Toggle navigation menu"
-          class="inline-flex items-center justify-center h-10 w-10 rounded-md text-espresso-800 hover:bg-brand-50"
+          class="inline-flex items-center justify-center h-10 w-10 rounded-md text-gold-300 hover:bg-white/5"
           @click="menuOpen = !menuOpen"
         >
           <svg
@@ -133,7 +144,7 @@ function onNavClick(path) {
       <nav
         v-if="menuOpen && isSmallScreen"
         id="mobile-menu"
-        class="lg:hidden border-t border-brand-200 bg-white"
+        class="lg:hidden border-t border-gold-500/20 bg-espresso-950"
         aria-label="Primary"
       >
         <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex flex-col gap-1">
@@ -144,8 +155,8 @@ function onNavClick(path) {
             :class="[
               'px-3 py-2.5 rounded-md text-base font-medium transition-colors',
               isActive(item.path)
-                ? 'text-brand-700 bg-brand-50'
-                : 'text-espresso-800/80 hover:text-brand-700 hover:bg-brand-50',
+                ? 'text-gold-300 bg-white/5'
+                : 'text-brand-50/70 hover:text-gold-300 hover:bg-white/5',
             ]"
             @click="onNavClick(item.path)"
           >
@@ -153,7 +164,7 @@ function onNavClick(path) {
           </a>
           <a
             href="/contact"
-            class="mt-2 inline-flex items-center justify-center rounded-md bg-brand-600 px-4 py-2.5 text-base font-semibold text-white"
+            class="mt-2 inline-flex items-center justify-center rounded-full bg-gold-500 px-4 py-2.5 text-base font-semibold text-espresso-950"
             @click="closeMenu"
           >
             Order for Pickup
