@@ -1,6 +1,6 @@
 <script setup>
 /**
- * Visible notice that all prices on the site are illustrative placeholders.
+ * Visible notice that some prices on the site are illustrative placeholders.
  * Kept honest & Google Ads-compliant — never present illustrative pricing as final.
  */
 </script>
@@ -25,8 +25,8 @@
       />
     </svg>
     <p class="leading-relaxed">
-      Prices shown are <strong>indicative</strong> placeholders and may not reflect
-      final pricing. Confirm current prices when ordering.
+      Some prices shown are <strong>indicative</strong> placeholders and may not
+      reflect final pricing. Confirm current prices when ordering.
     </p>
   </div>
 </template>

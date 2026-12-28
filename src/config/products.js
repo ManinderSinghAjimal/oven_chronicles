@@ -4,9 +4,13 @@
  * Content notes (kept honest & Google Ads-compliant):
  * - Descriptions are realistic copy for a premium artisan bakery.
  * - NO fabricated awards, certifications, health claims, or reviews.
- * - `price` values are ILLUSTRATIVE placeholders. They are displayed with a
- *   visible "prices are indicative" note and must be replaced with verified
- *   client pricing before going live (see PLACEHOLDER comments).
+ * - Products with client-verified pricing carry a plain `price` object
+ *   (no `at`/`indicative` flags). The remaining products still use
+ *   ILLUSTRATIVE placeholder prices marked with `at: true` and a PLACEHOLDER
+ *   comment — they are displayed with a visible "prices are indicative" note
+ *   and must be replaced with verified client pricing before going live.
+ * - `variants` lists multi-pack options (e.g. Strawberry Buns sets); the base
+ *   `price` mirrors the first/lowest variant for cards and fallbacks.
  * - `inStock` reflects a plausible catalog state; set the real values.
  * - `image` points to optimized WebP photos in public/images/.
  * - `imageLabel` is the alt-text source for each photo.
@@ -60,15 +64,16 @@ const productData = [
     id: 'grilled-chicken-ciabatta',
     slug: 'grilled-chicken-ciabatta',
     category: 'bread',
-    name: 'Grilled Chicken Ciabatta',
-    shortDescription: 'Chicken ciabatta with greens — hearty and toasted.',
+    name: 'Barbecue Chicken Sandwich in Focaccia Bread',
+    shortDescription: 'BBQ-glazed chicken and crisp greens in herbed focaccia.',
     longDescription:
-      'Grilled chicken and crisp greens piled into a golden ciabatta roll, toasted until the crust crackles. A satisfying sandwich that’s as good at the bakery counter as it is on the go.',
-    highlights: ['Toasted ciabatta', 'Grilled chicken', 'Made fresh daily'],
+      'Grilled chicken tossed in smoky barbecue sauce and piled with crisp greens into golden herbed focaccia, toasted until the crust crackles. A hearty sandwich that’s as good at the bakery counter as it is on the go.',
+    highlights: ['BBQ-glazed grilled chicken', 'Herbed focaccia bread', 'Made fresh daily'],
     image: '/images/chicken-ciabatta.webp',
-    imageLabel: 'Grilled chicken ciabatta sandwich on a wooden board',
+    imageLabel: 'Barbecue chicken sandwich in focaccia bread on a wooden board',
     inStock: true,
-    price: { at: true, amount: 9, currency: 'INR', per: 'each' },
+    // Client-verified pricing (update #6).
+    price: { amount: 215, currency: 'INR', per: 'piece' },
   },
   {
     id: 'garden-toast-triangles',
@@ -117,15 +122,21 @@ const productData = [
     id: 'strawberry-cream-buns',
     slug: 'strawberry-cream-buns',
     category: 'pastries',
-    name: 'Strawberry Cream Buns',
-    shortDescription: 'Soft buns filled with cream and crowned with strawberries.',
+    name: 'Strawberry Buns',
+    shortDescription: 'Soft cream-filled buns crowned with strawberries — in sets of 2, 4 or 6.',
     longDescription:
-      'Pillowy soft buns split and filled with lightly sweetened cream, finished with fresh strawberry slices and a dusting of sugar. Best enjoyed the day they’re baked.',
-    highlights: ['Fresh cream filling', 'Real strawberry', 'Dusted with sugar'],
+      'Pillowy soft buns split and filled with lightly sweetened cream, finished with fresh strawberry slices and a dusting of sugar. Best enjoyed the day they’re baked — pick a set of 2, 4 or 6 buns for the family.',
+    highlights: ['Fresh cream filling', 'Real strawberry', 'Sets of 2, 4 or 6'],
     image: '/images/strawberry-buns.webp',
     imageLabel: 'Strawberry cream buns dusted with powdered sugar',
     inStock: true,
-    price: { at: true, amount: 6, currency: 'INR', per: 'pair' },
+    // Client-verified pricing (update #3). Base price mirrors the set of 2.
+    price: { amount: 219, currency: 'INR', per: 'set of 2' },
+    variants: [
+      { id: 'set-2', label: 'Set of 2', amount: 219, currency: 'INR' },
+      { id: 'set-4', label: 'Set of 4', amount: 419, currency: 'INR' },
+      { id: 'set-6', label: 'Set of 6', amount: 599, currency: 'INR' },
+    ],
   },
   {
     id: 'choco-knot-buns',
@@ -160,15 +171,16 @@ const productData = [
     id: 'classic-tiramisu',
     slug: 'classic-tiramisu',
     category: 'sweets',
-    name: 'Classic Tiramisu',
-    shortDescription: 'Layers of espresso-soaked sponge and mascarpone cream.',
+    name: 'Tiramisu',
+    shortDescription: 'Espresso-soaked sponge and mascarpone cream, served in a jar.',
     longDescription:
-      'Our take on the classic: generous layers of coffee-soaked sponge and airy mascarpone cream, finished with a cocoa dusting. Cut thick, served cold, eaten happily.',
-    highlights: ['Espresso-soaked sponge', 'Mascarpone cream', 'Cocoa finish'],
+      'Our take on the classic: generous layers of coffee-soaked sponge and airy mascarpone cream, finished with a cocoa dusting and served in a jar. Cut thick, served cold, eaten happily.',
+    highlights: ['Espresso-soaked sponge', 'Mascarpone cream', 'Served in a jar'],
     image: '/images/tiramisu.webp',
-    imageLabel: 'Tiramisu slice in a glass on wooden beads',
+    imageLabel: 'Layered tiramisu served in a glass jar',
     inStock: true,
-    price: { at: true, amount: 8, currency: 'INR', per: 'slice' },
+    // Client-verified pricing (update #1).
+    price: { amount: 130, currency: 'INR', per: 'jar' },
   },
   {
     id: 'fruit-cream-cake',
@@ -202,29 +214,31 @@ const productData = [
     id: 'choco-nut-cheesecake',
     slug: 'choco-nut-cheesecake',
     category: 'sweets',
-    name: 'Chocolate Nut Cheesecake',
-    shortDescription: 'Creamy cheesecake with chocolate ganache and nuts.',
+    name: 'Nutella Cheesecake',
+    shortDescription: 'Creamy cheesecake with Nutella and roasted hazelnuts.',
     longDescription:
-      'A smooth, creamy cheesecake on a crumbly base, draped with chocolate and scattered with nuts. Rich enough for a celebration, friendly enough for a Tuesday.',
-    highlights: ['Smooth cheesecake', 'Chocolate ganache', 'Crunchy nut topping'],
+      'A smooth, creamy cheesecake on a crumbly base, swirled with rich Nutella and scattered with roasted hazelnuts. Rich enough for a celebration, friendly enough for a Tuesday.',
+    highlights: ['Smooth cheesecake', 'Nutella swirl', 'Roasted hazelnut topping'],
     image: '/images/choco-cheesecake.webp',
-    imageLabel: 'Chocolate cheesecake slice with nuts on a wooden board',
+    imageLabel: 'Mini nutella cheesecakes topped with roasted hazelnuts',
     inStock: true,
-    price: { at: true, amount: 8, currency: 'INR', per: 'slice' },
+    // Client-verified pricing (update #4).
+    price: { amount: 199, currency: 'INR', per: 'piece' },
   },
   {
     id: 'biscuit-cheesecake',
     slug: 'biscuit-cheesecake',
     category: 'sweets',
-    name: 'Biscuit-Topped Cheesecake',
-    shortDescription: 'Cheesecake crowned with a decorative baked biscuit.',
+    name: 'Lotus Biscoff Cheesecake',
+    shortDescription: 'Cheesecake crowned with a Lotus Biscoff cookie.',
     longDescription:
-      'Our playful signature: a cool, creamy cheesecake topped with a decoratively baked biscuit. The kind of slice people photograph before they eat.',
-    highlights: ['Signature biscuit crown', 'Cool creamy center', 'Great for gifting'],
+      'Our playful signature: a cool, creamy cheesecake topped with a whole Lotus Biscoff cookie. The kind of slice people photograph before they eat.',
+    highlights: ['Lotus Biscoff crown', 'Cool creamy center', 'Great for gifting'],
     image: '/images/biscuit-cheesecake.webp',
-    imageLabel: 'Cheesecake slice topped with a decorative biscuit',
+    imageLabel: 'Cheesecake slice topped with a Lotus Biscoff cookie',
     inStock: true,
-    price: { at: true, amount: 8, currency: 'INR', per: 'slice' },
+    // Client-verified pricing (update #5).
+    price: { amount: 199, currency: 'INR', per: 'piece' },
   },
   {
     id: 'mango-cream-cake',
@@ -259,15 +273,16 @@ const productData = [
     id: 'signature-cookie-jar',
     slug: 'signature-cookie-jar',
     category: 'gifts',
-    name: 'Signature Cookie Jar',
-    shortDescription: 'Our oats & cranberry cookies in a branded keepsake jar.',
+    name: 'Oats and Cranberry Cookies',
+    shortDescription: 'Chewy, buttery oats & cranberry cookies — sold by the kg.',
     longDescription:
-      'Our oats & cranberry cookies — chewy, buttery and baked fresh — packed in a signature keepsake jar with our label. A gift that’s as nice empty as it is full.',
-    highlights: ['Branded keepsake jar', 'Oats & cranberry cookies', 'Freshly baked'],
+      'Our oats & cranberry cookies — chewy, buttery and baked fresh — sold by weight at ₹1,000 per kg. Also available packed in a signature keepsake jar with our label: a gift that’s as nice empty as it is full.',
+    highlights: ['Oats & cranberry cookies', 'Sold per kg', 'Keepsake jar available'],
     image: '/images/cookie-jar.webp',
     imageLabel: 'Glass jar of oats and cranberry cookies with a branded label',
     inStock: true,
-    price: { at: true, amount: 18, currency: 'INR', per: 'jar', indicative: true },
+    // Client-verified pricing (update #2).
+    price: { amount: 1000, currency: 'INR', per: 'kg' },
   },
   {
     id: 'boxed-cake-slices',
@@ -298,8 +313,19 @@ export function getProductsForCategory(categoryId) {
 export function formatPrice(price) {
   if (!price) return null
   const symbol = price.currency === 'INR' ? '₹' : price.currency
-  const base = Number(price.amount).toFixed(2)
-  return `${symbol}${base} · per ${price.per}`
+  return `${symbol}${formatAmount(price.amount)} · per ${price.per}`
+}
+
+/** Format a bare INR amount with Indian digit grouping, no forced decimals. */
+export function formatAmount(amount) {
+  const n = Number(amount)
+  if (!Number.isFinite(n)) return ''
+  return Number.isInteger(n) ? n.toLocaleString('en-IN') : n.toFixed(2)
+}
+
+/** True when a product's price is still an illustrative placeholder. */
+export function isPriceIndicative(product) {
+  return !!(product && product.price && (product.price.at || product.price.indicative))
 }
 
 export default products
