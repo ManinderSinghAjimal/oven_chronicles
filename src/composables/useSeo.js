@@ -19,7 +19,7 @@ export function useSeo(overrides = {}) {
   const description = overrides.description || base?.description
   const image = overrides.image
     ? `${business.domain}${overrides.image}`
-    : `${business.domain}/og/default.jpg`
+    : `${business.domain}/images/og-image.jpg`
   const siteName = business.name
 
   useSeoMeta({

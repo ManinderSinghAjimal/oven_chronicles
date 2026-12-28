@@ -15,19 +15,19 @@ export const seoRoutes = {
     title: 'Oven Chronicles — Artisan Bakery & Fine Baked Goods',
     description:
       'Oven Chronicles bakes small-batch, fresh artisan breads, pastries and cakes. Learn about our process, explore the menu, and order for pickup or delivery.',
-    image: '/og/default.jpg',
+    image: '/images/og-image.jpg',
   },
   '/about': {
     title: 'About Us — Our Process & Craft | Oven Chronicles',
     description:
       'How Oven Chronicles bakes fresh, small-batch bread and pastries. Learn about our ingredients, process, and the people behind the ovens.',
-    image: '/og/about.jpg',
+    image: '/images/og-image.jpg',
   },
   '/menu': {
     title: 'Our Menu — Fresh Breads, Pastries & Cakes | Oven Chronicles',
     description:
       'Explore Oven Chronicles’ daily menu of artisan breads, pastries, rolls and seasonal cakes. Ask in store about today’s baked-fresh selection.',
-    image: '/og/menu.jpg',
+    image: '/images/og-image.jpg',
   },
   '/products': {
     title: 'Shop Artisan Baked Goods | Oven Chronicles',
@@ -39,43 +39,43 @@ export const seoRoutes = {
     title: 'Contact Oven Chronicles — Address, Hours & Phone',
     description:
       'Get in touch with Oven Chronicles. Find our Gurugram address, opening hours, phone number, email, and directions.',
-    image: '/og/contact.jpg',
+    image: '/images/og-image.jpg',
   },
   '/shipping-and-delivery': {
     title: 'Shipping & Delivery — Pickup & Local Delivery | Oven Chronicles',
     description:
       'Oven Chronicles offers pickup and delivery in Sector 108, Gurugram. Learn about order timing, service area, and delivery details.',
-    image: '/og/delivery.jpg',
+    image: '/images/og-image.jpg',
   },
   '/refund-and-cancellation': {
     title: 'Refund & Cancellation Policy | Oven Chronicles',
     description:
       'Oven Chronicles refund and cancellation policy. Learn how to cancel or reschedule an order and how refunds are handled.',
-    image: '/og/policy.jpg',
+    image: '/images/og-image.jpg',
   },
   '/privacy-policy': {
     title: 'Privacy Policy | Oven Chronicles',
     description:
       'Oven Chronicles privacy policy: how we handle your information, cookies, and analytics on this website.',
-    image: '/og/default.jpg',
+    image: '/images/og-image.jpg',
   },
   '/terms': {
     title: 'Terms of Service | Oven Chronicles',
     description:
       'Oven Chronicles terms of service for using this website and placing orders.',
-    image: '/og/default.jpg',
+    image: '/images/og-image.jpg',
   },
   '/locations': {
     title: 'Our Locations & Hours | Oven Chronicles',
     description:
       'Find Oven Chronicles and our location, hours, and directions. Get in touch for orders and questions.',
-    image: '/og/locations.jpg',
+    image: '/images/og-image.jpg',
   },
   '/blog': {
     title: 'The Journal — Bakery Tips & News | Oven Chronicles',
     description:
       'Tips, stories and news from Oven Chronicles — from bread basics to seasonal specials and in-store events.',
-    image: '/og/blog.jpg',
+    image: '/images/og-image.jpg',
   },
 }
 

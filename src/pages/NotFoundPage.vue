@@ -5,7 +5,7 @@ import { track } from '@/composables/useAnalytics'
 useSeo({
   title: 'Page Not Found | Oven Chronicles',
   description: "The page you're looking for couldn't be found. Return to the Oven Chronicles home.",
-  image: '/og/default.jpg',
+  image: '/images/og-image.jpg',
 })
 </script>
 
