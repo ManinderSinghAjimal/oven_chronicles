@@ -34,8 +34,9 @@ function onSubmit(e) {
     <div>
       <h1 class="font-serif text-4xl text-espresso-900">Contact us</h1>
       <p class="mt-4 prose-bakery text-lg">
-        Get in touch with {{ business.name }}. Visit us at {{ business.contact.area }},
-        call, email, or send us a message on WhatsApp to order.
+        We'd love to hear from you — reach out for daily pickup orders, custom gift boxes, or
+        menu questions. Visit us at {{ business.contact.area }}, call, email, or send us a
+        message on WhatsApp to order.
       </p>
 
       <section class="mt-8 space-y-6">

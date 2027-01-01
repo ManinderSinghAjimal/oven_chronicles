@@ -1,4 +1,5 @@
 import { useSeoMeta, useHead } from '@vueuse/head'
+import { useRoute } from 'vue-router'
 import { business } from '@/config/business'
 import { seoRoutes } from '@/config/seo'
 
@@ -12,7 +13,10 @@ import { seoRoutes } from '@/config/seo'
  * Every route also gets a canonical link and consistent OG/Twitter metadata.
  */
 export function useSeo(overrides = {}) {
-  const path = overrides.path || ''
+  // Resolve the SEO entry for the current route unless an explicit path is
+  // given (e.g. dynamic pages that pass full overrides instead).
+  const route = useRoute()
+  const path = overrides.path || route.path
   const base = seoRoutes[path]
 
   const title = overrides.title || base?.title || business.name

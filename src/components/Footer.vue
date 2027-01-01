@@ -86,14 +86,17 @@ const addressLines = [
           </ul>
         </div>
 
-        <!-- Explore -->
+        <!-- Policies & Info -->
         <div>
-          <h3 class="text-sm font-semibold uppercase tracking-[0.18em] text-gold-400">Explore</h3>
+          <h3 class="text-sm font-semibold uppercase tracking-[0.18em] text-gold-400">Policies &amp; Info</h3>
           <ul class="mt-4 space-y-2 text-sm">
             <li v-for="item in footerNav" :key="item.path">
-              <a :href="item.path" class="text-brand-50/70 hover:text-gold-300 transition-colors">
+              <router-link
+                :to="item.path"
+                class="text-brand-50/70 hover:text-gold-300 transition-colors"
+              >
                 {{ item.label }}
-              </a>
+              </router-link>
             </li>
           </ul>
         </div>
@@ -122,8 +125,8 @@ const addressLines = [
         <p>© {{ year }} {{ business.legalName }}. All rights reserved.</p>
         <p class="flex items-center gap-4">
           <span>Prices are indicative.</span>
-          <a href="/privacy-policy" class="hover:text-gold-300">Privacy</a>
-          <a href="/terms" class="hover:text-gold-300">Terms</a>
+          <router-link to="/privacy-policy" class="hover:text-gold-300">Privacy</router-link>
+          <router-link to="/terms" class="hover:text-gold-300">Terms</router-link>
         </p>
       </div>
     </div>

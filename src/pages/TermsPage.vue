@@ -1,51 +1,92 @@
 <script setup>
 import { useSeo } from '@/composables/useSeo'
+import { businessInfo } from '@/data/businessInfo'
 
 useSeo()
 </script>
 
 <template>
   <article class="max-w-3xl mx-auto px-4 sm:px-6 py-12">
-    <h1 class="font-serif text-4xl text-espresso-900">Terms of Service</h1>
+    <h1 class="font-serif text-4xl text-espresso-900">Terms &amp; Conditions</h1>
+    <p class="mt-3 text-sm text-espresso-800/60">
+      Last updated: {{ businessInfo.lastUpdated }}
+    </p>
     <p class="mt-4 prose-bakery text-lg">
-      Terms of service for using this website and placing orders.
+      By accessing or placing an order through
+      <a
+        :href="businessInfo.websiteUrl"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="font-semibold text-brand-700 hover:underline"
+      >
+        {{ businessInfo.websiteUrl.replace('https://', '') }}
+      </a>,
+      you agree to these terms and conditions.
     </p>
 
     <section class="mt-10">
-      <h2 class="mt-0">Using the site</h2>
-      <p class="prose-bakery">
-        Content on this site is provided for general informational purposes. All prices
-        shown are indicative and may change without notice.
-      </p>
+      <h2 class="text-2xl font-semibold text-espresso-900">1. General Business Information</h2>
+      <div class="prose-bakery mt-4">
+        <p>
+          {{ businessInfo.brandName }} is an artisan bakery operating from
+          {{ businessInfo.shortAddress }}. Our opening hours are
+          {{ businessInfo.hours }}, subject to holidays or special notices posted on this
+          website or communicated through our WhatsApp order line.
+        </p>
+      </div>
     </section>
 
-    <section class="mt-8">
-      <h2>Orders</h2>
-      <p class="prose-bakery">
-        We accept orders subject to availability. We reserve the right to refuse or
-        cancel any order. Orders are confirmed once we acknowledge them.
-      </p>
+    <section class="mt-10">
+      <h2 class="text-2xl font-semibold text-espresso-900">2. Products &amp; Pricing</h2>
+      <div class="prose-bakery mt-4">
+        <ul>
+          <li>
+            All prices are listed in Indian Rupees (INR / ₹) and are subject to change without
+            prior notice.
+          </li>
+          <li>
+            Applicable taxes (if any) are shown or communicated to you before order confirmation.
+          </li>
+          <li>
+            Product images are illustrative — minor variations in small-batch, handcrafted goods
+            may occur.
+          </li>
+          <li>Menu availability is subject to daily batch limits.</li>
+        </ul>
+      </div>
     </section>
 
-    <section class="mt-8">
-      <h2>Pricing</h2>
-      <p class="prose-bakery">
-        Prices are indicative placeholders and are not final. Current prices are
-        confirmed when an order is placed.
-      </p>
+    <section class="mt-10">
+      <h2 class="text-2xl font-semibold text-espresso-900">3. Ordering &amp; Pickup</h2>
+      <div class="prose-bakery mt-4">
+        <p>
+          Orders placed via this website, by phone, or through WhatsApp are confirmed only upon
+          our acknowledgment. Customers must arrive within their selected pickup window at our
+          {{ businessInfo.shortAddress }} location. Please carry your order confirmation when
+          collecting.
+        </p>
+      </div>
     </section>
 
-    <section class="mt-8">
-      <h2>Limitation of liability</h2>
-      <p class="prose-bakery">
-        To the maximum extent permitted by law, we aren't liable for incidental or
-        consequential losses arising from the use of this website or our products.
-      </p>
+    <section class="mt-10">
+      <h2 class="text-2xl font-semibold text-espresso-900">4. Intellectual Property</h2>
+      <div class="prose-bakery mt-4">
+        <p>
+          All text, recipes, product names, photography, and branding on this website belong to
+          {{ businessInfo.brandName }} and may not be reproduced, distributed, or used without
+          our prior written permission.
+        </p>
+      </div>
     </section>
 
-    <p class="mt-8 text-sm text-espresso-800/60">
-      This is a placeholder terms document. Replace with terms reviewed by an
-      appropriate professional before going live.
-    </p>
+    <section class="mt-10">
+      <h2 class="text-2xl font-semibold text-espresso-900">5. Governing Law</h2>
+      <div class="prose-bakery mt-4">
+        <p>
+          These terms are governed by the laws of India, and the courts in Gurugram, Haryana have
+          exclusive jurisdiction over any dispute arising from them.
+        </p>
+      </div>
+    </section>
   </article>
 </template>

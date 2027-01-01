@@ -47,10 +47,10 @@ export const seoRoutes = {
       'Oven Chronicles offers pickup and delivery in Sector 108, Gurugram. Learn about order timing, service area, and delivery details.',
     image: '/images/og-image.jpg',
   },
-  '/refund-and-cancellation': {
-    title: 'Refund & Cancellation Policy | Oven Chronicles',
+  '/refund-policy': {
+    title: 'Refund, Cancellation & Pickup Policy | Oven Chronicles',
     description:
-      'Oven Chronicles refund and cancellation policy. Learn how to cancel or reschedule an order and how refunds are handled.',
+      'Oven Chronicles refund, cancellation and pickup policy for freshly baked goods. Notice periods, replacements, refunds and uncollected orders explained.',
     image: '/images/og-image.jpg',
   },
   '/privacy-policy': {
@@ -63,6 +63,12 @@ export const seoRoutes = {
     title: 'Terms of Service | Oven Chronicles',
     description:
       'Oven Chronicles terms of service for using this website and placing orders.',
+    image: '/images/og-image.jpg',
+  },
+  '/allergen-info': {
+    title: 'Allergen & Food Safety Disclaimer | Oven Chronicles',
+    description:
+      'Allergen and food safety information for Oven Chronicles products: common allergens, cross-contamination in our shared kitchen, and storage guidance.',
     image: '/images/og-image.jpg',
   },
   '/locations': {

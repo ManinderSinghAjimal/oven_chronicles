@@ -60,7 +60,7 @@ useStructuredData(organizationData())
     <section class="mt-10 rounded-xl bg-brand-50 border border-brand-200 p-6">
       <p class="mt-0 text-espresso-800">
         Need to cancel or reschedule? See our
-        <a href="/refund-and-cancellation" class="font-semibold hover:underline">
+        <a href="/refund-policy" class="font-semibold hover:underline">
           Refund &amp; Cancellation policy
         </a>.
       </p>

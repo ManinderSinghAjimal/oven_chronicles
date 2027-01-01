@@ -62,10 +62,15 @@ const routes = [
     meta: { label: 'Shipping & Delivery' },
   },
   {
-    path: '/refund-and-cancellation',
+    path: '/refund-policy',
     name: 'refund',
     component: () => import('@/pages/RefundPage.vue'),
-    meta: { label: 'Refund & Cancellation' },
+    meta: { label: 'Refund Policy' },
+  },
+  {
+    // Legacy path kept as a redirect so existing links/bookmarks keep working.
+    path: '/refund-and-cancellation',
+    redirect: '/refund-policy',
   },
   {
     path: '/privacy-policy',
@@ -78,6 +83,12 @@ const routes = [
     name: 'terms',
     component: () => import('@/pages/TermsPage.vue'),
     meta: { label: 'Terms' },
+  },
+  {
+    path: '/allergen-info',
+    name: 'allergen-info',
+    component: () => import('@/pages/AllergenInfoPage.vue'),
+    meta: { label: 'Allergen Info' },
   },
   {
     path: '/:pathMatch(.*)*',

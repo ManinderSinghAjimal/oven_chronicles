@@ -23,7 +23,7 @@ export const business = {
     ink: '#170e09',
     paper: '#fbf7ec',
   },
-  domain: 'https://sites.google.com/view/theovenchronicles',
+  domain: 'https://www.theovenchronicles.shop',
   chef: {
     name: 'Rahul Batra',
     role: 'Chef & Founder',

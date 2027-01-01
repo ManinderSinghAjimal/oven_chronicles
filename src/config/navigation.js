@@ -13,12 +13,15 @@ export const primaryNav = [
   { label: 'Contact', path: '/contact' },
 ]
 
-// Footer-only links (legal + support pages).
+// Footer-only links: policy / trust pages (rendered as the footer's
+// "Policies & Info" group). Keep in sync with the routes in src/router.
 export const footerNav = [
   { label: 'Shipping & Delivery', path: '/shipping-and-delivery' },
-  { label: 'Refund & Cancellation', path: '/refund-and-cancellation' },
+  { label: 'Allergen & Food Safety', path: '/allergen-info' },
+  { label: 'Refund & Cancellation', path: '/refund-policy' },
   { label: 'Privacy Policy', path: '/privacy-policy' },
-  { label: 'Terms', path: '/terms' },
+  { label: 'Terms & Conditions', path: '/terms' },
+  { label: 'Contact Us', path: '/contact' },
 ]
 
 // PLACEHOLDER: no verified social profiles yet — add real URLs when the client provides them.
