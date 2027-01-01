@@ -57,19 +57,18 @@ const addressLines = [
       </section>
     </div>
 
-    <!-- Map placeholder -->
+    <!-- Map -->
     <section class="mt-8">
-      <div
-        class="w-full aspect-[16/7] rounded-xl bg-gradient-to-br from-brand-200 to-brand-400 flex items-center justify-center text-brand-700"
-        role="img"
-        :aria-label="`Map showing location of {{ business.name }} at ${addressLines.join(', ')}`"
-      >
-        <span class="font-semibold">Interactive map — {{ business.contact.city }}</span>
+      <div class="w-full aspect-[16/7] rounded-xl overflow-hidden border border-brand-200 shadow-soft">
+        <iframe
+          :src="business.contact.mapsEmbedUrl"
+          :title="`Map showing the location of ${business.name}, ${addressLines.join(', ')}`"
+          class="h-full w-full border-0"
+          allowfullscreen
+          loading="lazy"
+          referrerpolicy="strict-origin-when-cross-origin"
+        ></iframe>
       </div>
-      <p class="mt-3 text-sm text-espresso-800/60">
-        The interactive map loads when a real maps provider is wired in. Until then use
-        the directions link above.
-      </p>
     </section>
 
     <!-- Delivery area -->

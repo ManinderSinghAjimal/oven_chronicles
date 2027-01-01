@@ -14,6 +14,8 @@
  * - `inStock` reflects a plausible catalog state; set the real values.
  * - `image` points to optimized WebP photos in public/images/.
  * - `imageLabel` is the alt-text source for each photo.
+ * - The Jan 2027 batch (added from the client's Drive price list) carries
+ *   client-verified pricing and photos sourced from the same Drive folder.
  */
 
 export const categories = [
@@ -166,6 +168,96 @@ const productData = [
     inStock: true,
     price: { at: true, amount: 9, currency: 'INR', per: 'box of 4' },
   },
+  {
+    id: 'strawberry-muffin',
+    slug: 'strawberry-muffin',
+    category: 'pastries',
+    name: 'Strawberry Muffin',
+    shortDescription: 'Tender muffins baked with fresh strawberry — in packs of 2.',
+    longDescription:
+      'Muffins baked with real strawberry pieces — tender crumb, golden domes and that first warm bite of fruit. Sold in packs of 2; best enjoyed the day they’re baked.',
+    highlights: ['Real strawberry pieces', 'Tender, moist crumb', 'Pack of 2'],
+    image: '/images/strawberry-muffin.webp',
+    imageLabel: 'Strawberry muffins with fresh strawberries',
+    inStock: true,
+    // Client-verified pricing (client Drive price list, Jan 2027).
+    price: { amount: 199, currency: 'INR', per: 'pack of 2' },
+  },
+  {
+    id: 'pistachio-mawa-elaichi-muffin',
+    slug: 'pistachio-mawa-elaichi-muffin',
+    category: 'pastries',
+    name: 'Pistachio Mawa Elaichi Muffin',
+    shortDescription: 'Mawa-and-cardamom muffins finished with pistachio — packs of 2.',
+    longDescription:
+      'Classic mawa-elaichi richness meets a tender muffin, finished with pistachio. Fragrant with cardamom and festive in every bite. Sold in packs of 2.',
+    highlights: ['Mawa & cardamom', 'Pistachio finish', 'Pack of 2'],
+    image: '/images/pistachio-mawa-elaichi-muffin.webp',
+    imageLabel: 'Pistachio mawa elaichi muffins',
+    inStock: true,
+    // Client-verified pricing (client Drive price list, Jan 2027).
+    price: { amount: 199, currency: 'INR', per: 'pack of 2' },
+  },
+  {
+    id: 'blueberry-muffin',
+    slug: 'blueberry-muffin',
+    category: 'pastries',
+    name: 'Blueberry Muffin',
+    shortDescription: 'Bakery-style muffins loaded with blueberries — packs of 2.',
+    longDescription:
+      'Tall-domed muffins studded with blueberries in every bite — moist crumb, lightly sweet and baked in small batches. Sold in packs of 2.',
+    highlights: ['Loaded with blueberries', 'Moist crumb', 'Pack of 2'],
+    image: '/images/blueberry-muffin.webp',
+    imageLabel: 'Blueberry muffins',
+    inStock: true,
+    // Client-verified pricing (client Drive price list, Jan 2027).
+    price: { amount: 199, currency: 'INR', per: 'pack of 2' },
+  },
+  {
+    id: 'belgian-chocolate-muffin',
+    slug: 'belgian-chocolate-muffin',
+    category: 'pastries',
+    name: 'Belgium Chocolate Muffin',
+    shortDescription: 'Rich cocoa muffins with a molten-chocolate centre — packs of 2.',
+    longDescription:
+      'Deep-chocolate muffins baked with Belgian chocolate for a rich, moist crumb and generous cocoa flavour. Sold in packs of 2 — warm them up for maximum indulgence.',
+    highlights: ['Belgian chocolate', 'Rich, moist crumb', 'Pack of 2'],
+    image: '/images/belgian-chocolate-muffin.webp',
+    imageLabel: 'Belgian chocolate muffins',
+    inStock: true,
+    // Client-verified pricing (client Drive price list, Jan 2027).
+    price: { amount: 199, currency: 'INR', per: 'pack of 2' },
+  },
+  {
+    id: 'belgian-chocolate-bombs',
+    slug: 'belgian-chocolate-bombs',
+    category: 'pastries',
+    name: 'Belgian Chocolate Bombs',
+    shortDescription: 'Glossy little Belgian chocolate bombs — a pack of 4.',
+    longDescription:
+      'Belgian chocolate bombs in a pack of 4 — rich, glossy and made for slow savouring. A little luxury that’s as nice gifted as it is kept.',
+    highlights: ['Belgian chocolate', 'Pack of 4', 'Gift-ready'],
+    image: '/images/belgian-chocolate-bombs.webp',
+    imageLabel: 'Belgian chocolate bombs',
+    inStock: true,
+    // Client-verified pricing (client Drive price list, Jan 2027).
+    price: { amount: 120, currency: 'INR', per: 'pack of 4' },
+  },
+  {
+    id: 'oreo-donut',
+    slug: 'oreo-donut',
+    category: 'pastries',
+    name: 'Oreo Donut',
+    shortDescription: 'Soft donuts crowned with crushed Oreo cookies — packs of 2.',
+    longDescription:
+      'Pillowy soft donuts topped with crushed Oreo cookies — chocolatey, crunchy and dangerously good. Sold in packs of 2.',
+    highlights: ['Crushed Oreo topping', 'Soft donut', 'Pack of 2'],
+    image: '/images/oreo-donut.webp',
+    imageLabel: 'Oreo donuts topped with crushed Oreo cookies',
+    inStock: true,
+    // Client-verified pricing (client Drive price list, Jan 2027).
+    price: { amount: 189, currency: 'INR', per: 'pack of 2' },
+  },
   // --- Cakes & Slices ---
   {
     id: 'classic-tiramisu',
@@ -222,8 +314,8 @@ const productData = [
     image: '/images/choco-cheesecake.webp',
     imageLabel: 'Mini nutella cheesecakes topped with roasted hazelnuts',
     inStock: true,
-    // Client-verified pricing (update #4).
-    price: { amount: 199, currency: 'INR', per: 'piece' },
+    // Client-verified pricing (update #4; revised per client Drive price list, Jan 2027).
+    price: { amount: 215, currency: 'INR', per: 'piece' },
   },
   {
     id: 'biscuit-cheesecake',
@@ -267,6 +359,96 @@ const productData = [
     imageLabel: 'Chocolate brownie with hazelnuts on a plate',
     inStock: true,
     price: { at: true, amount: 5, currency: 'INR', per: 'piece' },
+  },
+  {
+    id: 'strawberry-cheesecake',
+    slug: 'strawberry-cheesecake',
+    category: 'sweets',
+    name: 'Strawberry Cheesecake',
+    shortDescription: 'Creamy cheesecake finished with fresh strawberries.',
+    longDescription:
+      'A cool, creamy cheesecake on a crumbly base, finished with fresh strawberries. Bright, balanced and the fruitier end of the cheesecake family.',
+    highlights: ['Fresh strawberries', 'Cool creamy centre', 'Served by the piece'],
+    image: '/images/strawberry-cheesecake.webp',
+    imageLabel: 'Strawberry cheesecake',
+    inStock: true,
+    // Client-verified pricing (client Drive price list, Jan 2027).
+    price: { amount: 215, currency: 'INR', per: 'piece' },
+  },
+  {
+    id: 'blueberry-cheesecake',
+    slug: 'blueberry-cheesecake',
+    category: 'sweets',
+    name: 'Blueberry Cheesecake',
+    shortDescription: 'Creamy cheesecake with a blueberry finish.',
+    longDescription:
+      'Smooth, creamy cheesecake on a crumbly base, topped with blueberries that keep every slice bright and fresh-tasting. Rich, but never heavy.',
+    highlights: ['Fresh blueberries', 'Cool creamy centre', 'Served by the piece'],
+    image: '/images/blueberry-cheesecake.webp',
+    imageLabel: 'Blueberry cheesecake',
+    inStock: true,
+    // Client-verified pricing (client Drive price list, Jan 2027).
+    price: { amount: 215, currency: 'INR', per: 'piece' },
+  },
+  {
+    id: 'tiramisu-cake-tub',
+    slug: 'tiramisu-cake-tub',
+    category: 'sweets',
+    name: 'Tiramisu Cake Tub',
+    shortDescription: 'Coffee-soaked tiramisu layers, served in a generous tub.',
+    longDescription:
+      'Coffee-soaked sponge and creamy tiramisu layers with a cocoa dusting, served in a generous tub. Made for sharing — or very not made for sharing.',
+    highlights: ['Coffee-soaked sponge', 'Creamy tiramisu layers', 'Generous tub'],
+    image: '/images/tiramisu-cake-tub.webp',
+    imageLabel: 'Tiramisu cake served in a tub',
+    inStock: true,
+    // Client-verified pricing (client Drive price list, Jan 2027).
+    price: { amount: 160, currency: 'INR', per: 'tub' },
+  },
+  {
+    id: 'strawberry-cake-tub',
+    slug: 'strawberry-cake-tub',
+    category: 'sweets',
+    name: 'Strawberry Cake Tub',
+    shortDescription: 'Strawberry cake and cream layered in a tub.',
+    longDescription:
+      'Soft sponge, lightly sweetened cream and fresh strawberries layered in a tub. A shareable strawberry pick-me-up — or a very personal one.',
+    highlights: ['Fresh strawberries', 'Light cream layers', 'Generous tub'],
+    image: '/images/strawberry-cake-tub.webp',
+    imageLabel: 'Strawberry cake tub with cream and strawberries',
+    inStock: true,
+    // Client-verified pricing (client Drive price list, Jan 2027).
+    price: { amount: 160, currency: 'INR', per: 'tub' },
+  },
+  {
+    id: 'walnut-brownie',
+    slug: 'walnut-brownie',
+    category: 'sweets',
+    name: 'Walnut Brownie',
+    shortDescription: 'Fudgy brownie packed with toasted walnuts.',
+    longDescription:
+      'A deep, fudgy brownie baked with toasted walnuts in every bite — crackly top, moist centre. The kind that deserves a glass of cold milk.',
+    highlights: ['Toasted walnuts', 'Deep fudgy centre', 'Baked fresh daily'],
+    image: '/images/walnut-brownie.webp',
+    imageLabel: 'Walnut brownie',
+    inStock: true,
+    // Client-verified pricing (client Drive price list, Jan 2027).
+    price: { amount: 150, currency: 'INR', per: 'piece' },
+  },
+  {
+    id: 'decadent-chocolate-brownie',
+    slug: 'decadent-chocolate-brownie',
+    category: 'sweets',
+    name: 'Decadent Chocolate Brownie',
+    shortDescription: 'An intensely chocolatey, fudgy brownie.',
+    longDescription:
+      'For the pure-chocolate people: a dense, fudgy brownie with an intense chocolate hit and a crackly top. Simple, rich and unapologetic.',
+    highlights: ['Intense chocolate', 'Dense and fudgy', 'Crackly top'],
+    image: '/images/decadent-chocolate-brownie.webp',
+    imageLabel: 'Decadent chocolate brownie',
+    inStock: true,
+    // Client-verified pricing (client Drive price list, Jan 2027).
+    price: { amount: 140, currency: 'INR', per: 'piece' },
   },
   // --- Gifts & Boxes ---
   {
