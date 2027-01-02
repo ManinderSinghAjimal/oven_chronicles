@@ -5,11 +5,14 @@ import { products, formatPrice } from '@/config/products'
 /**
  * Lightweight analytics helper.
  *
- * - All tracking is a no-op until real IDs are configured AND
- *   `analytics.enabled === true`.
+ * - `track.event()` pushes a GTM-friendly `{ event, ...params }` object to
+ *   `window.dataLayer` whenever GTM's dataLayer is present (safe no-op
+ *   otherwise), so GTM triggers can listen for CTA / phone / WhatsApp clicks.
+ * - The optional GA4 (`window.gtag`) / `window.OC_ANALYTICS` hooks are a
+ *   no-op until real IDs are configured AND `analytics.enabled === true`.
  * - Intentionally no cookie consent framework is bundled. If
  *   `analytics.consentGated === true`, a consent gate must call
- *   `markConsented(true)` before events are recorded.
+ *   `markConsented(true)` before GA4 events are recorded.
  * - No real measurement IDs are committed (see config/analytics.js).
  */
 
@@ -17,6 +20,20 @@ let consentGiven = false
 
 export function markConsented(granted) {
   consentGiven = !!granted
+}
+
+/**
+ * Push an event to Google Tag Manager's dataLayer. Safe no-op when the
+ * dataLayer isn't present (e.g. GTM blocked or not loaded).
+ */
+function pushToDataLayer(name, params = {}) {
+  if (typeof window === 'undefined') return
+  if (!Array.isArray(window.dataLayer)) return
+  try {
+    window.dataLayer.push({ event: name, ...params })
+  } catch (_) {
+    /* never let analytics break the UI */
+  }
 }
 
 function trackEvent(name, params = {}) {
@@ -45,6 +62,15 @@ function trackEvent(name, params = {}) {
 
 /** Conversion-oriented actions, with context for attribution. */
 export const track = {
+  /**
+   * Record a custom event. Always pushes to GTM's dataLayer (when present);
+   * the gated GA4 / OC_ANALYTICS hooks are notified as well.
+   */
+  event(name, params = {}) {
+    if (!name) return
+    pushToDataLayer(name, params)
+    trackEvent(name, params)
+  },
   /** "Order Now" / "View Menu" / "Contact" style CTAs. */
   cta(name, context = {}) {
     track.event('cta_click', { cta_name: name, ...context })

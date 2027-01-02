@@ -81,6 +81,16 @@ function onCta(name) {
             Order for Pickup
           </a>
         </div>
+        <p class="mt-5 text-sm text-brand-50/75 animate-fade-up">
+          Or call to order:
+          <a
+            :href="`tel:${business.contact.phoneE164}`"
+            class="font-semibold text-gold-300 hover:text-gold-200 transition-colors"
+            @click="track.phoneCall()"
+          >
+            {{ business.contact.phone }}
+          </a>
+        </p>
       </div>
     </section>
 

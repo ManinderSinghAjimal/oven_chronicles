@@ -42,11 +42,11 @@ export const business = {
     state: 'Haryana',
     country: 'India',
     area: 'Sector 108, Gurugram',
-    phone: '+91 96549 48278',
-    phoneE164: '+919654948278', // used for tel: links and structured data
+    phone: '+91 92668 20278',
+    phoneE164: '+919266820278', // used for tel: links and structured data
     // WhatsApp order line (used by the contact form wa.me link).
-    whatsapp: '918360532763',
-    whatsappDisplay: '+91 83605 32763',
+    whatsapp: '919266820278',
+    whatsappDisplay: '+91 92668 20278',
     email: 'theovenchronicles@gmail.com',
     // Client's official Google Maps share link — verified (Jan 2027) to open
     // the exact place page: "The Oven Chronicles, Raheja Vedanta, Experion
