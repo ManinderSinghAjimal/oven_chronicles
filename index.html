@@ -38,23 +38,23 @@
       rel="stylesheet"
     />
 
-    <!--
-      Analytics / Google Ads tracking placeholders.
-      Never commit real IDs. Set production IDs in src/config/analytics.js.
-    -->
-    <!--
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+    <!-- Google Tag Manager -->
+    <!-- Container ID is public by design (it ships in page source to every visitor). -->
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MCNBW32Z"></script>
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
-      gtag('config', 'G-XXXXXXXXXX');
     </script>
-    -->
+    <!-- End Google Tag Manager -->
 
     <meta name="theme-color" content="#170e09" />
   </head>
   <body class="antialiased">
+    <!-- Google Tag Manager (noscript) -->
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MCNBW32Z"
+      height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <!-- End Google Tag Manager (noscript) -->
     <div id="app"></div>
     <script type="module" src="/src/main.js"></script>
   </body>
