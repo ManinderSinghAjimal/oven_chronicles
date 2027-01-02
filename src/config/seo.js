@@ -68,7 +68,7 @@ export const seoRoutes = {
   '/allergen-info': {
     title: 'Allergen & Food Safety Disclaimer | Oven Chronicles',
     description:
-      'Allergen and food safety information for Oven Chronicles products: common allergens, cross-contamination in our shared kitchen, and storage guidance.',
+      'Allergen and food safety information for Oven Chronicles products: common allergens, cross-contamination in our shared kitchen, storage guidance, and our FSSAI license number.',
     image: '/images/og-image.jpg',
   },
   '/locations': {

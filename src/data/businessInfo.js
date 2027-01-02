@@ -28,7 +28,9 @@ export const businessInfo = {
   // E.164 form used for tel: / wa.me links and structured data.
   phoneE164: business.contact.phoneE164,
   email: business.contact.email,
-  lastUpdated: 'January 1, 2027',
+  // Client-provided FSSAI Registration / License number (verified Jan 2027).
+  fssaiNumber: '20823005001830',
+  lastUpdated: 'January 2, 2027',
 }
 
 export default businessInfo

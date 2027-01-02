@@ -60,6 +60,18 @@ useSeo()
     </section>
 
     <section class="mt-10">
+      <h2 class="text-2xl font-semibold text-espresso-900">
+        FSSAI Registration / License No.
+      </h2>
+      <div class="prose-bakery mt-4">
+        <p>
+          {{ businessInfo.brandName }} is operated under FSSAI Registration / License No.:
+          <strong class="text-espresso-900">{{ businessInfo.fssaiNumber }}</strong>
+        </p>
+      </div>
+    </section>
+
+    <section class="mt-10">
       <h2 class="text-2xl font-semibold text-espresso-900">Questions or Concerns</h2>
       <div class="prose-bakery mt-4">
         <p>

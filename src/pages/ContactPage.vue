@@ -4,6 +4,7 @@ import { useSeo } from '@/composables/useSeo'
 import { useStructuredData, organizationData } from '@/composables/useStructuredData'
 import { track } from '@/composables/useAnalytics'
 import { business } from '@/config/business'
+import { businessInfo } from '@/data/businessInfo'
 
 useSeo()
 useStructuredData(organizationData())
@@ -93,6 +94,13 @@ function onSubmit(e) {
               <span class="text-espresso-800/70">{{ h.hours }}</span>
             </li>
           </ul>
+        </div>
+
+        <div>
+          <h2 class="text-sm font-semibold uppercase tracking-wider text-brand-700">FSSAI</h2>
+          <p class="mt-2 text-sm text-espresso-800">
+            Registration / License No.: {{ businessInfo.fssaiNumber }}
+          </p>
         </div>
       </section>
     </div>
