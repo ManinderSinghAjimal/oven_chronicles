@@ -3,11 +3,10 @@ import { computed, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { useSeo } from '@/composables/useSeo'
 import { useStructuredData } from '@/composables/useStructuredData'
-import { getProduct, formatPrice, formatAmount, isPriceIndicative } from '@/config/products'
+import { getProduct, formatPrice, formatAmount } from '@/config/products'
 import { productSeo } from '@/config/seo'
 import { useCartStore } from '@/stores/cart'
 import { track } from '@/composables/useAnalytics'
-import IndicativePriceNote from '@/components/IndicativePriceNote.vue'
 
 const route = useRoute()
 const product = computed(() => getProduct(route.params.slug))
@@ -117,7 +116,7 @@ useStructuredData(jsonld.value)
         <template v-if="selectedVariant">
           ₹{{ formatAmount(unitPrice) }} · per {{ unitPer }}
         </template>
-        <template v-else>{{ formatPrice(product.price) }}</template>
+        <template v-else>{{ product.price ? formatPrice(product.price) : 'Check prices' }}</template>
       </span>
       <span
         v-if="product.inStock"
@@ -151,9 +150,9 @@ useStructuredData(jsonld.value)
       </div>
     </fieldset>
 
-    <div v-if="isPriceIndicative(product)" class="mt-6">
-      <IndicativePriceNote />
-    </div>
+    <p v-if="!product.price" class="mt-6 text-sm text-espresso-800/70">
+      This item is priced on request — contact us to check current pricing.
+    </p>
 
     <p class="mt-8 prose-bakery text-lg">{{ product.longDescription }}</p>
 

@@ -4,11 +4,10 @@
  * Content notes (kept honest & Google Ads-compliant):
  * - Descriptions are realistic copy for a premium artisan bakery.
  * - NO fabricated awards, certifications, health claims, or reviews.
- * - Products with client-verified pricing carry a plain `price` object
- *   (no `at`/`indicative` flags). The remaining products still use
- *   ILLUSTRATIVE placeholder prices marked with `at: true` and a PLACEHOLDER
- *   comment — they are displayed with a visible "prices are indicative" note
- *   and must be replaced with verified client pricing before going live.
+ * - Products with client-verified pricing carry a plain `price` object.
+ *   Products without verified pricing carry `price: null` and render
+ *   "Check prices" instead of a number — never a placeholder amount.
+ *   Fill in the `price` object once the client supplies verified pricing.
  * - `variants` lists multi-pack options (e.g. Strawberry Buns sets); the base
  *   `price` mirrors the first/lowest variant for cards and fallbacks.
  * - `inStock` reflects a plausible catalog state; set the real values.
@@ -59,8 +58,8 @@ const productData = [
     image: '/images/hero-focaccia.webp',
     imageLabel: 'Olive and sun-dried tomato focaccia on a slate board',
     inStock: true,
-    // PLACEHOLDER: illustrative price — replace with verified pricing.
-    price: { at: true, amount: 8, currency: 'INR', per: 'piece' },
+    // Priced on request — no verified price yet (renders "Check prices").
+    price: null,
   },
   {
     id: 'grilled-chicken-ciabatta',
@@ -89,7 +88,8 @@ const productData = [
     image: '/images/veggie-toast.webp',
     imageLabel: 'Vegetable toast triangles on a slate tray',
     inStock: true,
-    price: { at: true, amount: 6, currency: 'INR', per: 'plate' },
+    // Priced on request — no verified price yet (renders "Check prices").
+    price: null,
   },
   {
     id: 'pizza-bite-cups',
@@ -103,7 +103,8 @@ const productData = [
     image: '/images/pizza-cups.webp',
     imageLabel: 'Pizza bite cups topped with olives and peppers',
     inStock: true,
-    price: { at: true, amount: 5, currency: 'INR', per: 'box of 4' },
+    // Priced on request — no verified price yet (renders "Check prices").
+    price: null,
   },
   {
     id: 'mushroom-tartlets',
@@ -117,7 +118,8 @@ const productData = [
     image: '/images/mushroom-tartlets.webp',
     imageLabel: 'Mushroom tartlets arranged on a black slate plate',
     inStock: true,
-    price: { at: true, amount: 7, currency: 'INR', per: 'box of 6' },
+    // Priced on request — no verified price yet (renders "Check prices").
+    price: null,
   },
   // --- Buns & Pastries ---
   {
@@ -152,7 +154,8 @@ const productData = [
     image: '/images/choco-knot-buns.webp',
     imageLabel: 'Chocolate knot buns with almonds in a box',
     inStock: true,
-    price: { at: true, amount: 8, currency: 'INR', per: 'box of 4' },
+    // Priced on request — no verified price yet (renders "Check prices").
+    price: null,
   },
   {
     id: 'chocolate-macarons',
@@ -166,7 +169,8 @@ const productData = [
     image: '/images/macarons.webp',
     imageLabel: 'Blue macarons with chocolate filling on a plate',
     inStock: true,
-    price: { at: true, amount: 9, currency: 'INR', per: 'box of 4' },
+    // Priced on request — no verified price yet (renders "Check prices").
+    price: null,
   },
   {
     id: 'strawberry-muffin',
@@ -286,7 +290,8 @@ const productData = [
     image: '/images/fruit-cream-cake.webp',
     imageLabel: 'Fruit cream cake slices with pomegranate and mint',
     inStock: true,
-    price: { at: true, amount: 7, currency: 'INR', per: 'slice' },
+    // Priced on request — no verified price yet (renders "Check prices").
+    price: null,
   },
   {
     id: 'choco-berry-slice',
@@ -300,7 +305,8 @@ const productData = [
     image: '/images/choco-berry-cake.webp',
     imageLabel: 'Chocolate cake slices with strawberries and chocolate swirls',
     inStock: true,
-    price: { at: true, amount: 8, currency: 'INR', per: 'slice' },
+    // Priced on request — no verified price yet (renders "Check prices").
+    price: null,
   },
   {
     id: 'choco-nut-cheesecake',
@@ -344,7 +350,8 @@ const productData = [
     image: '/images/mango-cream-cake.webp',
     imageLabel: 'Mango cream cake slices with mint and crisp garnish',
     inStock: true,
-    price: { at: true, amount: 7, currency: 'INR', per: 'slice' },
+    // Priced on request — no verified price yet (renders "Check prices").
+    price: null,
   },
   {
     id: 'hazelnut-brownie',
@@ -358,7 +365,8 @@ const productData = [
     image: '/images/brownie-story.webp',
     imageLabel: 'Chocolate brownie with hazelnuts on a plate',
     inStock: true,
-    price: { at: true, amount: 5, currency: 'INR', per: 'piece' },
+    // Priced on request — no verified price yet (renders "Check prices").
+    price: null,
   },
   {
     id: 'strawberry-cheesecake',
@@ -478,7 +486,8 @@ const productData = [
     image: '/images/gift-cake-box.webp',
     imageLabel: 'Boxed layered cake slices with gold accents',
     inStock: true,
-    price: { at: true, amount: 10, currency: 'INR', per: 'box', indicative: true },
+    // Priced on request — no verified price yet (renders "Check prices").
+    price: null,
   },
 ]
 
@@ -503,11 +512,6 @@ export function formatAmount(amount) {
   const n = Number(amount)
   if (!Number.isFinite(n)) return ''
   return Number.isInteger(n) ? n.toLocaleString('en-IN') : n.toFixed(2)
-}
-
-/** True when a product's price is still an illustrative placeholder. */
-export function isPriceIndicative(product) {
-  return !!(product && product.price && (product.price.at || product.price.indicative))
 }
 
 export default products

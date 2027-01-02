@@ -1,7 +1,7 @@
 <script setup>
 import { useSeo } from '@/composables/useSeo'
 import { categories, getProductsForCategory, formatPrice } from '@/config/products'
-import IndicativePriceNote from '@/components/IndicativePriceNote.vue'
+import PriceNote from '@/components/PriceNote.vue'
 
 useSeo()
 </script>
@@ -15,7 +15,7 @@ useSeo()
     </p>
 
     <div class="mt-6">
-      <IndicativePriceNote />
+      <PriceNote />
     </div>
 
     <section v-for="cat in categories" :key="cat.id" class="mt-12">
@@ -57,7 +57,7 @@ useSeo()
             </p>
           </div>
           <span class="flex-shrink-0 text-sm font-semibold text-brand-700 whitespace-nowrap">
-            {{ formatPrice(product.price) }}
+            {{ product.price ? formatPrice(product.price) : 'Check prices' }}
           </span>
         </li>
       </ul>

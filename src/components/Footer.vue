@@ -124,7 +124,7 @@ const addressLines = [
       <div class="max-w-6xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-brand-50/40">
         <p>© {{ year }} {{ business.legalName }}. All rights reserved.</p>
         <p class="flex items-center gap-4">
-          <span>Prices are indicative.</span>
+          <span>Prices subject to change.</span>
           <router-link to="/privacy-policy" class="hover:text-gold-300">Privacy</router-link>
           <router-link to="/terms" class="hover:text-gold-300">Terms</router-link>
         </p>

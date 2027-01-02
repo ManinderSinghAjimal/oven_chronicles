@@ -1,7 +1,8 @@
 <script setup>
 /**
- * Visible notice that some prices on the site are illustrative placeholders.
- * Kept honest & Google Ads-compliant — never present illustrative pricing as final.
+ * Visible pricing notice. Kept honest & Google Ads-compliant:
+ * listed prices are client-verified, but seasonal items can change, and
+ * items without verified pricing render "Check prices" instead of a number.
  */
 </script>
 
@@ -25,8 +26,9 @@
       />
     </svg>
     <p class="leading-relaxed">
-      Some prices shown are <strong>indicative</strong> placeholders and may not
-      reflect final pricing. Confirm current prices when ordering.
+      Prices may vary with season and availability. Items marked
+      <strong>“Check prices”</strong> are priced on request — contact us for
+      current rates before ordering.
     </p>
   </div>
 </template>

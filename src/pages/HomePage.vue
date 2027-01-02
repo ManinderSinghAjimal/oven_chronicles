@@ -171,7 +171,7 @@ function onCta(name) {
                   {{ product.name }}
                 </h3>
                 <span class="flex-shrink-0 text-sm font-semibold text-gold-400">
-                  {{ formatPrice(product.price) }}
+                  {{ product.price ? formatPrice(product.price) : 'Check prices' }}
                 </span>
               </div>
               <p class="mt-2 text-sm text-brand-50/60 leading-relaxed flex-1">
@@ -182,7 +182,7 @@ function onCta(name) {
         </div>
 
         <p class="mt-8 text-center text-xs text-brand-50/40">
-          Prices are indicative. Availability changes daily.
+          Prices may vary with season and availability. Some items are priced on request.
         </p>
 
         <div class="mt-8 text-center">
